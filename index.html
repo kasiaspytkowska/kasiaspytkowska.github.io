@@ -103,7 +103,7 @@ button,a{
 footer span::after{left:0;right:0;bottom:-.06em}
 @media (hover:hover) and (pointer:fine){
  :is(.action,#enter,#back):hover::after,footer a:hover span::after{transform:scaleX(1)}
- nav button[lang]:hover{color:#152e2b}
+ nav button[lang]:hover:not(:active){color:#152e2b}
  #copy:hover svg{opacity:1}
 }
 :is(.action,#enter,#back):is(:active,:focus-visible,.done)::after,footer a:is(:active,:focus-visible) span::after{display:none}
