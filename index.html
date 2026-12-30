@@ -28,7 +28,7 @@ nav [aria-pressed=true]{font-weight:700;color:#132723}
 nav [aria-pressed=false]{color:#53635f}
 nav span{position:relative}
 nav [aria-pressed=true] span::before{content:"";position:absolute;left:-9px;top:calc(50% - 2.5px);width:5px;height:5px;background:currentColor;border-radius:50%}
-section{grid-area:2/1;text-align:center;padding:0 3%;min-width:0;transition:opacity .32s}
+section{grid-area:2/1;text-align:center;padding:0 3%;min-width:0}
 .place{padding-top:.6svh}
 h1,h2,p{margin:0}
 h1,h2{font:400 calc(min(7.78vw,12.45vh) * var(--text-scale))/1.28 CG,serif;letter-spacing:-.043em;margin-bottom:min(1.8vh,16px)}
@@ -72,7 +72,7 @@ em{display:block;font-style:italic}
 #glow{pointer-events:none;position:absolute;top:0;bottom:0;left:0;right:0;z-index:-2;opacity:0;transition:opacity .35s;background:radial-gradient(circle clamp(130px,18vw,320px) at var(--x) var(--y),#fff6ca80,#ffebb836 46%,transparent 100%);mix-blend-mode:screen}
 .bottom{grid-row:4;display:grid;grid-template-columns:minmax(0,1fr);align-items:end;position:relative;color:#fffdf6;text-shadow:0 1px 5px #142731}
 .bottom::before{content:"";position:absolute;inset:-14svh 0 0;z-index:-1;background:linear-gradient(transparent,#101e26a8)}
-#enter,footer{grid-area:1/1;justify-self:end;max-width:90%;transition:opacity .32s}
+#enter,footer{grid-area:1/1;justify-self:end;max-width:90%}
 #enter{margin:0 14vw 4.22svh 0;font-size:1.1875rem;max-width:82%}
 /* Shade the lake behind a wrapped question without changing the landscape. */
 #enter span:first-child{position:relative;isolation:isolate}
@@ -119,14 +119,8 @@ footer a:is(:focus-visible,:active) circle:first-of-type{fill:none}
  nav span::before{forced-color-adjust:none;background:ButtonText}
 }
 [inert]{opacity:0;pointer-events:none}
-/* The focused action appears immediately in the same grid cell. */
-#enter:focus-visible + footer[inert],#enter[inert]:has(+ footer:focus-within){transition:none}
-section:not([inert]),footer:not([inert]),#enter:not([inert]){transition:opacity .55s .52s}
-/* When the question can wrap over the lake, keep the delay but skip the fade. */
-.bottom{container-type:inline-size}
-@container (max-width:12rem){
- .bottom #enter{transition-duration:0s}
-}
+/* Keep the reveal delay while showing text only at full contrast. */
+section:not([inert]),footer:not([inert]),#enter:not([inert]){transition:opacity 0s .52s}
 #enter:not([inert]):focus-visible,.home:not([inert]):has(:focus-visible),footer:not([inert]):focus-within{opacity:1;transition:none}
 
 @media(max-aspect-ratio:6/5){
@@ -167,7 +161,7 @@ footer svg{width:19vw}
 <header><button id="back" aria-describedby="lake-title" inert><span aria-hidden="true">←</span> Wróć</button><nav aria-label="Język"><button lang="pl" aria-pressed="true" aria-label="PL – Polski"><span>PL</span></button><button lang="en" aria-pressed="false" aria-label="EN – English"><span>EN</span></button></nav></header>
 <section class="home"><h1>Kasia Spytkowska</h1>
 <p id="bio">Na co dzień projektuję świat cyfrowy.<br>Najlepiej mi tam, gdzie go nie ma.</p>
-<div class="links"><a class="action" href="https://www.linkedin.com/in/katarzynaspytkowska/">LinkedIn<svg aria-hidden="true" width=".85em" height=".85em" style="margin-left:.3em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><div class="mail"><a class="action" id="compose" hidden></a><button class="action" id="copy" type="button"><span>spytkowska.ka@gmail.com</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><g class="sheets"><rect x="7" y="7" width="10" height="11" rx="1.8"/><path d="M4 13H3.8A1.8 1.8 0 0 1 2 11.2V4A1.8 1.8 0 0 1 3.8 2H11a2 2 0 0 1 2 2"/></g><path class="check" d="M3 10l5 5 9-10"/></svg></button><span id="manual" tabindex="0" role="textbox" aria-readonly="true" hidden></span><span id="feedback" role="status" aria-atomic="true"></span></div></div></section>
+<div class="links"><a class="action" href="https://www.linkedin.com/in/katarzynaspytkowska/">LinkedIn<svg aria-hidden="true" width=".85em" height=".85em" style="margin-left:.3em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><div class="mail"><a class="action" id="compose" hidden></a><button class="action" id="copy" type="button"><span>spytkowska.ka@gmail.com</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><g class="sheets"><rect x="7" y="7" width="10" height="11" rx="1.8"/><path d="M4 13H3.8A1.8 1.8 0 0 1 2 11.2V4A1.8 1.8 0 0 1 3.8 2H11a2 2 0 0 1 2 2"/></g><path class="check" d="M3 10l5 5 9-10"/></svg></button><span id="manual" tabindex="0" role="group" spellcheck="false" hidden></span><span id="feedback" role="status" aria-atomic="true"></span></div></div></section>
 <section class="place" id="destination" inert><h2 id="lake-title">Álfta<wbr>vatn</h2><p><span id="story">Moje ulubione miejsce na ziemi.</span><em>A gdzie Tobie najlepiej?</em></p></section>
 <div class="bottom" inert style="visibility:hidden">
 <button id="enter"><span>Co to za miejsce?</span><span class="direction" aria-hidden="true">→</span></button>
@@ -192,7 +186,9 @@ function updateLabels(){
  const english=document.documentElement.lang==='en';
  copyBtn.setAttribute('aria-label',(english?'Copy email address ':'Kopiuj adres e-mail ')+address);
  compose.setAttribute('aria-label',(english?'Email me ':'Napisz do mnie ')+address);
- manual.setAttribute('aria-label',english?'Email address':'Adres e-mail');
+ manual.setAttribute('aria-label',english
+  ? 'Copy the email address with Command+C on Mac or Control+C. '+address
+  : 'Aby skopiować adres, naciśnij Command+C na Macu lub Control+C. '+address);
  mapLink.setAttribute('aria-label',el('footer span').textContent+(english?' – open Lake Álftavatn, Iceland in Google Maps':' – otwórz jezioro Álftavatn na Islandii w Mapach Google'));
  const status=!manual.hidden ? (english?'Copy manually':'Skopiuj ręcznie') :
   copyBtn.classList.contains('done') ? (english?'Copied':'Skopiowano') : '';
@@ -255,12 +251,14 @@ copyBtn.onclick=async()=>{
 };
 manual.addEventListener('keydown',e=>{
  if(e.key==='Escape')restoreMail();
- if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='a'){
+ if(!e.metaKey&&!e.ctrlKey)return;
+ const key=e.key.toLowerCase();
+ if(key==='a'){
   e.preventDefault();
   selectAddress();
  }
+ if(key==='c'&&getSelection().isCollapsed)selectAddress();
 });
-manual.addEventListener('focus',selectAddress);
 manual.addEventListener('copy',()=>{
  const id=request;
  setTimeout(()=>{if(id===request)restoreMail()},100);
@@ -284,7 +282,7 @@ function change(lake){
  const rect=target.getBoundingClientRect();
  if(rect.top<6||rect.bottom>innerHeight-6)target.scrollIntoView({block:'center'});
 }
-// A delayed fade must not leave an invisible pointer target. Keyboard access stays immediate.
+// Ignore pointer activation until the delayed content is visible.
 let blocked;
 main.addEventListener('pointerdown',e=>{
  const panel=e.target.closest('.home,#enter,footer');
